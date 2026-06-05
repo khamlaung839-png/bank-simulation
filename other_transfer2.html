@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Transfer</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .form-page { padding: 16px; display: flex; flex-direction: column; background: #fff; }
+        .custom-form-group { margin-bottom: 20px; border-bottom: 1px solid #e0e0e0; padding-bottom: 8px; }
+        .custom-form-group label { display: block; font-size: 11px; color: #8c8c8c; margin-bottom: 4px; text-transform: uppercase; }
+        .custom-input { width: 100%; border: none; padding: 6px 0; font-size: 15px; color: #111111; outline: none; background: transparent; }
+        .custom-select { width: 100%; border: none; padding: 6px 0; font-size: 15px; color: #111111; outline: none; background: transparent; appearance: none; }
+        .select-box-wrapper { position: relative; }
+        .select-box-wrapper::after { content: "▼"; font-size: 10px; color: #8c8c8c; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+        .input-inline-wrapper { display: flex; align-items: center; justify-content: space-between; }
+        .inline-icon { font-size: 18px; color: var(--primary-color, #0b5aa2); cursor: pointer; padding-left: 8px; }
+    </style>
+</head>
+<body>
+    <div class="app-container form-page">
+        <!-- 核心动态表单 -->
+        <form><div class="row" style="margin-bottom:15px;"><div class="label" style="color:#666;font-size:14px;margin-bottom:5px;">Select Bank</div><select name="targetBank" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:6px;background:#fff;font-size:15px;"><option value="CB">CB Bank</option><option value="AYA">AYA Bank</option><option value="YOMA">Yoma Bank</option><option value="AGD">AGD Bank</option><option value="MAB">Myanmar Apex Bank (MAB)</option></select></div> id="transferForm" style="width: 100%;">
+            <div class="custom-form-group">
+                <label>From Account</label>
+                <div class="select-box-wrapper">
+                    <select class="custom-select" id="fromAccount">
+                        <option value="22151122105421701">22151122105421701</option>
+                        <option value="22151122105421702">22151122105421702</option>
+                    </select>
+                </div>
+                <div class="account-balance green-text" style="font-size: 11px; margin-top: 4px;">Account Balance : MMK 18,000.00</div>
+            </div>
+
+            <div class="custom-form-group">
+                <label>Beneficiary Account Number</label>
+                <div class="input-inline-wrapper">
+                    <input type="text" class="custom-input" id="targetAccount" value="22952122905851101">
+                    <span class="inline-icon">👤</span>
+                </div>
+            </div>
+
+            <div class="custom-form-group">
+                <label>Beneficiary Name</label>
+                <input type="text" class="custom-input" id="targetName" value="YEE WAI PHYO">
+            </div>
+
+            <div class="custom-form-group">
+                <label>Beneficiary Account Currency</label>
+                <input type="text" class="custom-input" value="MMK" readonly>
+            </div>
+
+            <div class="custom-form-group">
+                <label>Amount</label>
+                <input type="number" class="custom-input" id="amount" value="1000">
+                <span class="forex-link">View Forex Rates</span>
+            </div>
+
+            <div class="custom-form-group">
+                <label>Currency</label>
+                <div class="select-box-wrapper"><select class="custom-select"><option value="MMK">MMK Myanmar Kyats</option></select></div>
+            </div>
+
+            <div class="custom-form-group">
+                <label>Purpose of Transaction</label>
+                <input type="text" class="custom-input" id="purpose" value="pay">
+            </div>
+
+            <button type="submit" class="submit-btn" style="margin-top: 20px;">Continue</button>
+        </form>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

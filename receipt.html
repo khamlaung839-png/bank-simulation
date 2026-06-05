@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-Receipt</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+body { background:#0052a8; display:flex; justify-content:center; padding:20px; }
+.phone { width:390px; min-height:844px; background:#0052a8; display: flex; flex-direction: column; }
+.receipt { background:#fff; border-radius:8px; overflow:hidden; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+.top { height:70px; padding:18px 18px 0; display:flex; justify-content:space-between; align-items:flex-start; }
+.logo { font-size:26px; font-weight:bold; color:#c00000; }
+.title { font-size:22px; color:#111; }
+.amount-big { text-align:center; font-size:62px; font-weight:500; margin-top:35px; margin-bottom:70px; word-break: break-all; padding: 0 10px; }
+.amount-big span { font-size:22px; }
+.info { padding:0 28px; }
+.row { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:26px; }
+.label { width:40%; color:#888; font-size:18px; }
+.value { width:60%; text-align:right; font-size:18px; color:#111; word-break: break-all; }
+.value.bold { font-weight:bold; }
+.blank { height:150px; }
+.cut-line { border-top:4px dashed #2f6ea8; margin-top:20px; }
+.footer { min-height:120px; display:flex; align-items:center; justify-content:space-between; padding:20px 30px; gap: 15px; }
+.kbz-box { width:70px; height:70px; background:#004ba0; border-radius:8px; color:white; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:bold; text-align:center; flex-shrink: 0; }
+.thank { font-size:16px; color:#111; line-height: 1.4; text-align: right; flex: 1; }
+.done-btn-bar { padding: 0 20px 24px 20px; background: #fff; }
+.done-action-button { width: 100%; padding: 14px; background-color: #004ba0; color: #ffffff; border: none; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="phone">
+    <div class="receipt">
+        <div class="top">
+            <div class="logo">KBZ BANK</div>
+            <div class="title">E-Receipt</div>
+        </div>
+        <div class="amount-big">
+            -<span id="receiptAmount">0.00</span> <span>(Ks)</span>
+        </div>
+        <div class="info">
+            <div class="row">
+                <div class="label">Transaction Time</div>
+                <div class="value" id="receiptTime">--</div>
+            </div>
+            <div class="row">
+                <div class="label">Transaction No.</div>
+                <div class="value">01003991000029825210</div>
+            </div>
+            <div class="row">
+                <div class="label">Transaction Type</div>
+                <div class="value bold">Transfer</div>
+            </div>
+            <div class="row">
+                <div class="label">Transfer From</div>
+                <div class="value" id="receiptFrom">--</div>
+            </div>
+            <div class="row">
+                <div class="label">Transfer To</div>
+                <div class="value">
+                    <span id="receiptName" style="font-weight: bold;">--</span><br>
+                    (<span id="receiptTo">--</span>)
+                </div>
+            </div>
+            <div class="row">
+                <div class="label">Amount</div>
+                <div class="value">
+                    -<span id="receiptAmountSub">0.00</span> Ks
+                </div>
+            </div>
+            <div class="row">
+                <div class="label">Notes</div>
+                <div class="value" id="receiptPurpose">--</div>
+            </div>
+        </div>
+        <div class="blank"></div>
+        <div class="cut-line"></div>
+        <div class="footer">
+            <div class="kbz-box">MOBILE<br>PAY</div>
+            <div class="thank">Thank you for using our digital pay service!</div>
+        </div>
+        <div class="done-btn-bar">
+            <button type="button" class="done-action-button" onclick="localStorage.clear(); window.location.href='index.html';">Done</button>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const rawAmount = localStorage.getItem('tx_amount') || '1,000,000.00';
+    const fromAcc   = localStorage.getItem('tx_from') || '22151122105421701';
+    const toAcc     = localStorage.getItem('tx_target') || '22952122905851101';
+    const toName    = localStorage.getItem('tx_name') || 'YEE WAI PHYO';
+    const purpose   = localStorage.getItem('tx_purpose') || 'pay';
+
+    const formattedAmount = isNaN(rawAmount) ? rawAmount : parseFloat(rawAmount).toLocaleString('en-US', { minimumFractionDigits: 2 });
+    
+    document.getElementById('receiptAmount').textContent = formattedAmount;
+    document.getElementById('receiptAmountSub').textContent = formattedAmount + ' ';
+    document.getElementById('receiptFrom').textContent = fromAcc;
+    document.getElementById('receiptTo').textContent = toAcc;
+    document.getElementById('receiptName').textContent = toName;
+    document.getElementById('receiptPurpose').textContent = purpose;
+
+    const now = new Date();
+    document.getElementById('receiptTime').textContent = now.toLocaleDateString('en-US') + ' ' + now.toLocaleTimeString('en-US', { hour12: false });
+});
+</script>
+</body>
+</html>

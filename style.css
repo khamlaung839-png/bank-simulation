@@ -1,0 +1,72 @@
+/* ======================================================== */
+/* 以下为通用原型流程增强样式追加入口，确保双按钮与单线框完美呈现 */
+/* ======================================================== */
+
+/* 1. 修正上方的色彩语法遗留 */
+.modal-icon {
+    color: #f57c00 !important;
+}
+
+/* 2. OTP 自定义底层单线输入框规范 */
+.custom-single-line-input {
+    width: 100% !important;
+    border: none !important;
+    border-bottom: 2px solid var(--primary-color) !important;
+    border-radius: 0 !important;
+    padding: 10px 0 !important;
+    font-size: 22px !important;
+    text-align: center !important;
+    letter-spacing: 4px !important;
+    outline: none !important;
+    background: transparent !important;
+}
+
+/* 3. 固底横向双网格按钮容器容器 */
+.custom-bottom-bar {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    z-index: 10 !important;
+}
+
+/* 4. 双控制按钮基础特性规范 */
+.custom-bar-btn {
+    padding: 16px !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    border: none !important;
+    cursor: pointer !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+}
+
+/* 取消按钮（中性灰） */
+.custom-btn-cancel {
+    background-color: #aaaaaa !important;
+    color: #ffffff !important;
+}
+.custom-btn-cancel:active {
+    background-color: #888888 !important;
+}
+
+/* 确认按钮（沿用系统主题蓝色） */
+.custom-btn-ok {
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+}
+.custom-btn-ok:active {
+    background-color: #08437a !important;
+}
+
+/* 5. 确保最外层作用域具备定位基准，防止绝对定位飘出窗外 */
+.review-page {
+    position: relative !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding-bottom: 60px !important; /* 预留底部按钮高度空间 */
+}
+

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Transaction</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hidden { display: none !important; }
+        .otp-verification-wrapper {
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 20px;
+            min-height: 100vh;
+        }
+        .custom-instruction { font-size: 13px; color: #555555; text-align: center; line-height: 1.6; margin-bottom: 24px; }
+        .custom-ref-box { text-align: center; margin-bottom: 28px; }
+        .custom-ref-label { font-size: 13px; font-weight: bold; color: #212529; margin-bottom: 6px; }
+        .custom-ref-value { font-size: 18px; font-weight: bold; color: #495057; }
+        .custom-input-group { width: 100%; max-width: 320px; text-align: center; margin-bottom: 16px; }
+        .custom-single-line-input { width: 100%; border: none; border-bottom: 2px solid var(--primary-color, #0b5aa2); border-radius: 0; padding: 10px 0; font-size: 24px; text-align: center; outline: none; color: #212529; letter-spacing: 4px; }
+        .custom-resend-wrapper { width: 100%; max-width: 320px; display: flex; justify-content: flex-end; margin-bottom: 40px; }
+        .custom-bottom-bar { width: 100%; display: grid; grid-template-columns: 1fr; position: absolute; bottom: 0; left: 0; z-index: 10; }
+        .custom-bar-btn { padding: 16px; font-size: 14px; font-weight: bold; border: none; cursor: pointer; text-align: center; text-transform: uppercase; }
+        .custom-btn-cancel { background-color: #aaaaaa; color: #ffffff; }
+    </style>
+</head>
+<body>
+    <div class="app-container" style="position: relative; min-height: 100vh;">
+        
+        <div class="otp-verification-wrapper">
+            <p class="custom-instruction">
+                A One Time Password has been generated and dispatched to your mobile number. Kindly enter the verification token to complete your simulation transaction.
+            </p>
+            
+            <div class="custom-ref-box">
+                <div class="custom-ref-label">Transaction Reference Number</div>
+                <div class="custom-ref-value">213307623175520</div>
+            </div>
+
+            <div class="custom-input-group">
+                <div style="font-size: 13px; color: #8c8c8c; margin-bottom: 8px;">Enter your OTP Code here</div>
+                <!-- 核心：只要输满 6 位任意数字，就会自动触发 3 秒倒计时加载动画，然后自己跳进成功页面 -->
+                <input type="text" id="otpInput" maxlength="6" class="custom-single-line-input" placeholder="000000" autofocus>
+            </div>
+
+            <div class="custom-resend-wrapper">
+                <div style="font-size: 12px; color: #212529; font-weight: bold;">⚙️ RESEND OTP</div>
+            </div>
+
+            <div class="custom-bottom-bar">
+                <button type="button" class="custom-bar-btn custom-btn-cancel" onclick="history.back();">CANCEL</button>
+            </div>
+        </div>
+
+        <!-- 动画加载等待层 -->
+        <div id="confirmLoading" class="overlay hidden">
+            <div class="loader-dots"><span></span><span></span><span></span></div>
+            <p style="color: #ffffff; margin-top: 10px; font-size: 14px;">Validating Token...</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const otpInput = document.getElementById('otpInput');
+            const loading = document.getElementById('confirmLoading');
+
+            if (otpInput) {
+                // 自动监听输入框的变化
+                otpInput.addEventListener('input', () => {
+                    // 当随便输入的密码填满 6 位数时，不需要点任何确定按钮
+                    if (otpInput.value.length === 6) {
+                        otpInput.blur(); // 自动收起手机键盘
+                        
+                        if (loading) {
+                            loading.classList.remove('hidden'); // 弹起等待层
+                        }
+
+                        // 严格执行 3 秒（3000毫秒）延迟模拟后，全自动跳进 success.html
+                        setTimeout(() => {
+                            if (loading) {
+                                loading.classList.add('hidden');
+                            }
+                            window.location.href = 'success.html';
+                        }, 3000);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

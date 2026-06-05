@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Data Packs</title>
+    <style>
+        body { font-family: sans-serif; background: #f5f5f5; padding: 15px; margin: 0; }
+        .header { display: flex; align-items: center; justify-content: center; padding: 15px 0; background: #fff; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .header h3 { margin: 0; color: #0056b3; }
+        .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 14px; color: #666; margin-bottom: 6px; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; box-sizing: border-box; background: #fff; }
+        .btn-next { display: block; width: 100%; padding: 14px; background: #e62225; color: #fff; text-align: center; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; margin-top: 25px; cursor: pointer; box-sizing: border-box; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #666; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h3>Mobile Data</h3>
+    </div>
+    <div class="card">
+        <form action="confirm.html" method="GET">
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel" placeholder="09xxxxxxxxx" required>
+            </div>
+            <div class="form-group">
+                <label>Select Data Pack</label>
+                <select>
+                    <option>ATOM 999MB - 1,250 Ks</option>
+                    <option>MPT 1.5GB - 1,999 Ks</option>
+                    <option>Ooredoo 3GB - 3,500 Ks</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-next">Next</button>
+        </form>
+        <a href="/" class="back-link">Back to Home</a>
+    </div>
+</body>
+</html>
